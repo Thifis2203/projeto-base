@@ -19,6 +19,11 @@ class HomeActivity : ComponentActivity() {
 
         val username = intent.getStringExtra("username") ?: ""
         val role = intent.getStringExtra("role") ?: ""
+        val intent = Intent(this, AdminActivity::class.java)
+        intent.putExtra("role", role)
+        startActivity(intent)
+
+
 
         setContent {
 
@@ -30,7 +35,11 @@ class HomeActivity : ComponentActivity() {
                     startActivity(
                         Intent(this, AdminActivity::class.java)
                     )
+
+
                 }
+
+
             )
         }
     }
@@ -67,11 +76,15 @@ fun HomeScreen(
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        Button(
-            onClick = onAdminClick
-        ) {
-            Text("Área Administrativa")
+        if (role == "admin") {
+            Button(
+                onClick = onAdminClick,
+
+                ) {
+                Text("Área Administrativa")
+            }
         }
+
     }
 }
 
